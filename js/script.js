@@ -1,0 +1,92 @@
+// 1. Alteração dinâmica na página inicial (Evento: click)
+const btnDestaque = document.getElementById("btn-destaque");
+const msgPromocao = document.getElementById("msg-promocao");
+
+if (btnDestaque) {
+    btnDestaque.addEventListener("click", function() {
+        msgPromocao.textContent = "Promoção ativa: 15% de desconto em Remap Stage 1 esta semana!";
+        msgPromocao.style.color = "#00ff00";
+    });
+}
+
+// 2. Funcionalidade do cenário: Simulador de Orçamento (Evento: click)
+const botoesAdicionar = document.querySelectorAll(".btn-add");
+const listaCarrinho = document.getElementById("lista-carrinho");
+const totalPrecoEl = document.getElementById("total-preco");
+const btnLimpar = document.getElementById("btn-limpar");
+
+let total = 0;
+
+if (botoesAdicionar.length > 0) {
+    botoesAdicionar.forEach(function(botao) {
+        botao.addEventListener("click", function() {
+            const nome = botao.getAttribute("data-nome");
+            const preco = Number(botao.getAttribute("data-preco"));
+
+            // Cria um item na lista do orçamento
+            const item = document.createElement("li");
+            item.textContent = nome + " - " + preco + " MZN";
+            listaCarrinho.appendChild(item);
+
+            // Soma ao total
+            total += preco;
+            totalPrecoEl.textContent = total;
+        });
+    });
+
+    btnLimpar.addEventListener("click", function() {
+        listaCarrinho.innerHTML = "";
+        total = 0;
+        totalPrecoEl.textContent = total;
+    });
+}
+
+// 3. Validação do formulário (Eventos: submit e input)
+const form = document.getElementById("form-contacto");
+const erroForm = document.getElementById("erro-form");
+const campoTelefone = document.getElementById("telefone");
+
+if (form) {
+    // Evento 'input': avisa em tempo real se o telefone não tiver 9 dígitos
+    campoTelefone.addEventListener("input", function() {
+        if (campoTelefone.value.length !== 9) {
+            campoTelefone.style.borderColor = "#ff4444";
+        } else {
+            campoTelefone.style.borderColor = "#00ff00";
+        }
+    });
+
+    // Evento 'submit': valida tudo antes de enviar
+    form.addEventListener("submit", function(event) {
+        const nome = document.getElementById("nome").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const telefone = campoTelefone.value.trim();
+        const servico = document.getElementById("servico").value;
+        const data = document.getElementById("data").value;
+        const mensagem = document.getElementById("mensagem").value.trim();
+
+        // Verifica campos vazios
+        if (nome === "" || email === "" || telefone === "" || servico === "" || data === "" || mensagem === "") {
+            event.preventDefault(); // Só bloqueia se houver erro
+            erroForm.textContent = "Por favor, preencha todos os campos obrigatórios.";
+            return;
+        }
+
+        // Verifica email básico
+        if (!email.includes("@") || !email.includes(".")) {
+            event.preventDefault();
+            erroForm.textContent = "Por favor, insira um e-mail válido.";
+            return;
+        }
+
+        // Verifica telefone de 9 dígitos
+        if (telefone.length !== 9 || isNaN(telefone)) {
+            event.preventDefault();
+            erroForm.textContent = "O telefone deve ter exatamente 9 dígitos numéricos.";
+            return;
+        }
+
+        // Se chegou aqui, não há erros!
+        alert("Pedido enviado com sucesso! Entraremos em contacto.");
+    });
+}
