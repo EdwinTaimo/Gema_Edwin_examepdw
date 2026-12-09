@@ -1,0 +1,197 @@
+/* Reset básico e box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #111111;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Header com Flexbox */
+header {
+    background-color: #000000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #cc0000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 20px;
+    color: #cc0000;
+}
+
+.logo img {
+    height: 40px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #cc0000;
+}
+
+/* Conteúdo Principal */
+main {
+    padding: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Seção Banner (Seletor de ID) */
+#banner {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#banner img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Botões */
+button {
+    background-color: #cc0000;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #990000;
+}
+
+/* Grid de Destaques */
+.grid-destaques {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cartao {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+}
+
+/* Imagens e Listas */
+.img-sobre {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.lista-vantagens {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+/* Tabela de Serviços */
+.tabela-produtos {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: #1e1e1e;
+}
+
+.tabela-produtos th, .tabela-produtos td {
+    padding: 12px;
+    border: 1px solid #333333;
+    text-align: left;
+}
+
+.tabela-produtos th {
+    background-color: #cc0000;
+}
+
+/* Orçamento */
+#resumo-orcamento {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+#lista-carrinho {
+    margin: 10px 0 10px 20px;
+}
+
+/* Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #2c2c2c;
+    color: #fff;
+}
+
+.erro {
+    color: #ff4444;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #000000;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+}
+
+/* Regra @media para telemóvel */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grid-destaques {
+        grid-template-columns: 1fr;
+    }
+}
+
