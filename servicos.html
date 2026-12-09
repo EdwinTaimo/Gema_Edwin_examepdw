@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ET Performance - Serviços e Loja</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/2.png" alt="Logótipo ET Performance">
+            <span>ET PERFORMANCE</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="servicos.html">Serviços & Loja</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Catálogo de Serviços e Produtos</h1>
+        <p>Clique em "Adicionar" para calcular o orçamento da sua preparação.</p>
+
+        <table class="tabela-produtos">
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    <th>Produto / Serviço</th>
+                    <th>Preço (MZN)</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Remap</td>
+                    <td>Reprogramação ECU Stage 1</td>
+                    <td>15000</td>
+                    <td><button class="btn-add" data-nome="Remap Stage 1" data-preco="15000">Adicionar</button></td>
+                </tr>
+                <tr>
+                    <td>Pneus</td>
+                    <td>Pneus Esportivos Semi-Slick (Par)</td>
+                    <td>22000</td>
+                    <td><button class="btn-add" data-nome="Pneus Semi-Slick" data-preco="22000">Adicionar</button></td>
+                </tr>
+                <tr>
+                    <td>Tuning</td>
+                    <td>Turbo Garrett GT28</td>
+                    <td>45000</td>
+                    <td><button class="btn-add" data-nome="Turbo Garrett GT28" data-preco="45000">Adicionar</button></td>
+                </tr>
+                <tr>
+                    <td>Tuning</td>
+                    <td>Kit Nitro (NOS)</td>
+                    <td>28000</td>
+                    <td><button class="btn-add" data-nome="Kit Nitro" data-preco="28000">Adicionar</button></td>
+                </tr>
+                <tr>
+                    <td>Interior</td>
+                    <td>Banco Recaro Sport (Unidade)</td>
+                    <td>30000</td>
+                    <td><button class="btn-add" data-nome="Banco Recaro" data-preco="30000">Adicionar</button></td>
+                </tr>
+                <tr>
+                    <td>Interior</td>
+                    <td>Volante Esportivo (Steering Wheel)</td>
+                    <td>8500</td>
+                    <td><button class="btn-add" data-nome="Steering Wheel" data-preco="8500">Adicionar</button></td>
+                </tr>
+                <tr>
+                    <td>Rodas</td>
+                    <td>Jogo de Jantes Esportivas 18"</td>
+                    <td>40000</td>
+                    <td><button class="btn-add" data-nome="Jantes 18" data-preco="40000">Adicionar</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section id="resumo-orcamento">
+            <h2>O Seu Orçamento</h2>
+            <ul id="lista-carrinho"></ul>
+            <p><strong>Total: <span id="total-preco">0</span> MZN</strong></p>
+            <button id="btn-limpar">Limpar Orçamento</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ET Performance - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
